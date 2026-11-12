@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W7 C++23 Solutions</title>
+<style>
+  :root { --bg:#f5f6f8; --card:#fff; --text:#1c1e21; --code-bg:#1e1f26; --code-text:#e6e6e6; --accent:#2b7de9; --ok:#1f9d55; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14151a; --card:#1d1f27; --text:#e8e8ea; --code-bg:#0f1015; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px 16px 60px; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  .wrap { max-width:820px; margin:0 auto; }
+  h1 { font-size:1.5rem; margin:0 0 20px; }
+  .card { background:var(--card); border-radius:12px; margin-bottom:20px; overflow:hidden; box-shadow:0 1px 4px rgba(0,0,0,.12); }
+  .head { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; }
+  .head h2 { margin:0; font-size:1.1rem; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:8px 16px; font-size:.95rem; cursor:pointer; min-width:90px; }
+  button:hover { filter:brightness(1.1); }
+  button.done { background:var(--ok); }
+  pre { margin:0; padding:16px; background:var(--code-bg); color:var(--code-text); overflow-x:auto; font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; tab-size:4; }
+  .intro { line-height:1.6; margin:0 0 20px; }
+  .intro p { margin:8px 0; }
+  .learn { padding:16px; font-size:.95rem; line-height:1.6; }
+  .learn h3 { font-size:1rem; margin:20px 0 8px; }
+  .learn h3:first-child { margin-top:0; }
+  .learn p { margin:8px 0; }
+  .learn code, .intro code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; overflow-wrap:anywhere; }
+  .steps { padding-left:22px; margin:8px 0; }
+  .steps li { padding:4px 0; }
+  .steps code { display:block; font-size:.9rem; }
+  .table-wrap { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; text-align:left; }
+  th, td { padding:8px; border-bottom:1px solid #8885; vertical-align:top; }
+  .head { gap:12px; }
+  button:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+  .head button { flex-shrink:0; }
+  @media (max-width:480px) { .head h2 { font-size:1rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>W7 C++23 Solutions</h1>
+  <div class="intro">
+    <p>Five complete programs, with short explanations and time/space complexity. Each Copy button copies only that question’s C++ code.</p>
+    <p><strong>Shared lines:</strong> <code>#include &lt;iostream&gt;</code> enables input/output; <code>using namespace std;</code> lets us write <code>cin</code> and <code>cout</code> without <code>std::</code>. Execution starts in <code>int main()</code>; <code>return 0;</code> ends it successfully. Braces group statements, and <code>'\n'</code> prints a newline.</p>
+    <p><strong>Checks:</strong> C–E signatures and samples were checked against the question screenshots. A uses your supplied function signature; B follows your supplied calculation. A/B examples below are additional checks, because their original statements and samples were not available.</p>
+  </div>
+  <div id="list"></div>
+</div>
+
+<script type="text/plain" id="code-A">
+#include <iostream>
+using namespace std;
+
+int bitwiseComplement(int n) {
+    if (n == 0) return 1;
+
+    int mask = 0;
+    int x = n;
+    while (x > 0) {
+        mask = mask * 2 + 1;
+        x /= 2;
+    }
+    return n ^ mask;
+}
+
+int main() {
+    int n;
+    cin >> n;
+    cout << bitwiseComplement(n) << '\n';
+    return 0;
+}
+</script>
+
+<script type="text/plain" id="code-B">
+#include <iostream>
+using namespace std;
+
+int main() {
+    long long n, x;
+    cin >> n >> x;
+
+    long long p = n * n;
+    long long ans = 1;
+    const long long m = 1000000007;
+    x = (x % m + m) % m;
+
+    while (p > 0) {
+        if (p % 2 == 1) {
+            ans = ans * x % m;
+        }
+        x = x * x % m;
+        p /= 2;
+    }
+
+    cout << ans << '\n';
+    return 0;
+}
+</script>
+
+<script type="text/plain" id="code-C">
+#include <iostream>
+using namespace std;
+
+void evenOddBit(int n, int& even, int& odd);
+
+int main() {
+    int n, even, odd;
+    cin >> n;
+    evenOddBit(n, even, odd);
+    cout << even << ' ' << odd << '\n';
+    return 0;
+}
+
+void evenOddBit(int n, int& even, int& odd) {
+    even = odd = 0;
+    int pos = 0;
+    while (n > 0) {
+        if (n % 2 == 1) {
+            if (pos % 2 == 0)
+                even++;
+            else
+                odd++;
+        }
+        n /= 2;
+        pos++;
+    }
+}
+</script>
+
+<script type="text/plain" id="code-D">
+#include <iostream>
+using namespace std;
+
+bool isSelfDividing(int x) {
+    int n = x;
+    while (n > 0) {
+        int digit = n % 10;
+        if (digit == 0 || x % digit != 0)
+            return false;
+        n /= 10;
+    }
+    return true;
+}
+
+int main() {
+    int left, right;
+    cin >> left >> right;
+    bool found = false;
+    for (int x = left; x <= right; x++) {
+        if (isSelfDividing(x)) {
+            if (found) cout << ' ';
+            cout << x;
+            found = true;
+        }
+    }
+    if (!found) cout << "none";
+    cout << '\n';
+    return 0;
+}
+</script>
+
+<script type="text/plain" id="code-E">
+#include <iostream>
+using namespace std;
+
+int tribonacci(int n) {
+    if (n == 0) return 0;
+    if (n == 1 || n == 2) return 1;
+    int a = 0, b = 1, c = 1;
+    for (int i = 3; i <= n; i++) {
+        int next = a + b + c;
+        a = b;
+        b = c;
+        c = next;
+    }
+    return c;
+}
+
+int main() {
+    int n;
+    cin >> n;
+    cout << tribonacci(n) << '\n';
+    return 0;
+}
+</script>
+
+<script>
+(function () {
+  var letters = ["A","B","C","D","E"];
+  var lessons = [{"letter": "A", "name": "onescomp", "goal": "Flip every bit in the binary representation of a nonnegative integer, without adding leading zero bits. For 0, return 1.", "signature": "int bitwiseComplement(int n)", "code": "#include <iostream>\nusing namespace std;\n\nint bitwiseComplement(int n) {\n    if (n == 0) return 1;\n\n    int mask = 0;\n    int x = n;\n    while (x > 0) {\n        mask = mask * 2 + 1;\n        x /= 2;\n    }\n    return n ^ mask;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    cout << bitwiseComplement(n) << '\\n';\n    return 0;\n}", "steps": [["int bitwiseComplement(int n) {", "Define the function from your supplied solution. It returns the complemented value."], ["if (n == 0) return 1;", "Handle 0 separately: its binary digit 0 becomes 1."], ["int mask = 0;", "Start building a number whose binary digits are all 1."], ["int x = n;", "Use a copy to count the bits without changing n."], ["while (x > 0) {", "Repeat once for each binary digit."], ["mask = mask * 2 + 1;", "Append a binary 1: the mask becomes 1, 11₂, 111₂, and so on."], ["x /= 2;", "Remove the last binary digit from the copy."], ["return n ^ mask;", "XOR with 1 flips each bit: 0 becomes 1 and 1 becomes 0. ^ means XOR, not exponentiation."], ["int n; cin >> n;", "Create the input variable and read the number."], ["cout << bitwiseComplement(n) << '\\n';", "Call the function and print its result."]], "time": "O(log(n + 1)) for positive n, with O(1) for n = 0: visit each binary digit once.", "space": "O(1): only a mask and a working copy.", "samples": [["5", "2"], ["7", "0"], ["0", "1"]], "note": "5 = 101₂. The mask is 111₂, so 101₂ XOR 111₂ = 010₂ = 2. Applying ~n alone would also flip the unused higher bits.", "sample_label": "Checked examples"}, {"letter": "B", "name": "compow", "goal": "Following your supplied solution: read n and x, then compute x^(n²) modulo 1000000007 using repeated squaring.", "signature": "int main() — as in your supplied solution", "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n, x;\n    cin >> n >> x;\n\n    long long p = n * n;\n    long long ans = 1;\n    const long long m = 1000000007;\n    x = (x % m + m) % m;\n\n    while (p > 0) {\n        if (p % 2 == 1) {\n            ans = ans * x % m;\n        }\n        x = x * x % m;\n        p /= 2;\n    }\n\n    cout << ans << '\\n';\n    return 0;\n}", "steps": [["long long n, x;", "Use 64-bit integers for the exponent and modular products."], ["cin >> n >> x;", "Read n first, then the base x."], ["long long p = n * n;", "The exponent is n squared."], ["long long ans = 1;", "Start with the multiplicative identity. If the exponent is zero, the result stays 1."], ["const long long m = 1000000007;", "Set the modulus; const means it will not change."], ["x = (x % m + m) % m;", "Reduce the base to the range 0 through m − 1 before multiplication. This also handles a negative base."], ["while (p > 0) {", "Process the binary digits of the exponent."], ["if (p % 2 == 1) {", "An odd exponent means the current power of x is needed in the answer."], ["ans = ans * x % m;", "Multiply that power into the answer and keep only its remainder."], ["x = x * x % m;", "Square the base: x, x², x⁴, x⁸, and so on, always modulo m."], ["p /= 2;", "Discard the exponent bit just processed using integer division."], ["cout << ans << '\\n';", "Print the final remainder."]], "time": "O(log(n² + 1)), equivalently O(log n) for n ≥ 2; constant work when n = 0 or 1.", "space": "O(1): a fixed number of integer variables.", "samples": [["2 3", "81"], ["3 2", "512"], ["10 2", "976371285"]], "note": "For n = 3 and x = 2, the exponent is 9 = 1001₂, so the algorithm combines 2¹ and 2⁸ to get 512. As in your code, n must be nonnegative and n² must fit long long (n ≤ 3037000499). Reducing x before the loop keeps every modular product within long long.", "sample_label": "Checked examples"}, {"letter": "C", "name": "evenOddBit", "goal": "Count the 1-bits at even and odd positions. Positions start at 0 on the right. Input: 1 ≤ n ≤ 1000.", "signature": "void evenOddBit(int n, int& even, int& odd)", "code": "#include <iostream>\nusing namespace std;\n\nvoid evenOddBit(int n, int& even, int& odd);\n\nint main() {\n    int n, even, odd;\n    cin >> n;\n    evenOddBit(n, even, odd);\n    cout << even << ' ' << odd << '\\n';\n    return 0;\n}\n\nvoid evenOddBit(int n, int& even, int& odd) {\n    even = odd = 0;\n    int pos = 0;\n    while (n > 0) {\n        if (n % 2 == 1) {\n            if (pos % 2 == 0)\n                even++;\n            else\n                odd++;\n        }\n        n /= 2;\n        pos++;\n    }\n}", "steps": [["void evenOddBit(int n, int& even, int& odd);", "Declare the function above main, as required. void means no returned value; & lets it update the two counters in main."], ["int n, even, odd;", "Create the input variable and two output counters. The function initializes both counters before using them."], ["cin >> n;", "Read the number."], ["evenOddBit(n, even, odd);", "Call the function to fill both counters."], ["cout << even << ' ' << odd << '\\n';", "Print the even-position count first, then the odd-position count."], ["even = odd = 0;", "Reset both counts to zero."], ["int pos = 0;", "Begin at the rightmost binary position, numbered 0."], ["while (n > 0) {", "Repeat while binary digits remain."], ["if (n % 2 == 1) {", "The remainder after dividing by 2 is the last bit. Count it only if it is 1."], ["if (pos % 2 == 0) even++; else odd++;", "Increase the counter that matches the position, not the number itself."], ["n /= 2;", "Integer division by 2 removes the bit just checked."], ["pos++;", "Advance to the next position."]], "time": "O(log n): one iteration per binary digit.", "space": "O(1): only a few integer variables.", "samples": [["17", "2 0"], ["2", "0 1"]], "note": "17 = 10001₂: its 1-bits are at positions 4 and 0, so both count as even.", "sample_label": "Verified question samples"}, {"letter": "D", "name": "selfdiv", "goal": "Print every self-dividing number in the inclusive range, separated by spaces, or none. Input: 1 ≤ left ≤ right ≤ 10000.", "signature": "bool isSelfDividing(int x)", "code": "#include <iostream>\nusing namespace std;\n\nbool isSelfDividing(int x) {\n    int n = x;\n    while (n > 0) {\n        int digit = n % 10;\n        if (digit == 0 || x % digit != 0)\n            return false;\n        n /= 10;\n    }\n    return true;\n}\n\nint main() {\n    int left, right;\n    cin >> left >> right;\n    bool found = false;\n    for (int x = left; x <= right; x++) {\n        if (isSelfDividing(x)) {\n            if (found) cout << ' ';\n            cout << x;\n            found = true;\n        }\n    }\n    if (!found) cout << \"none\";\n    cout << '\\n';\n    return 0;\n}", "steps": [["bool isSelfDividing(int x) {", "Return true if every decimal digit divides x; otherwise return false."], ["int n = x;", "Keep the original x intact; remove digits from this copy."], ["while (n > 0) {", "Check digits until none remain."], ["int digit = n % 10;", "Get the last decimal digit: 128 % 10 is 8."], ["if (digit == 0 || x % digit != 0)", "Reject zero digits and digits that do not divide x. || stops after a true left side, so x % 0 is never evaluated."], ["return false;", "Stop immediately when any digit fails."], ["n /= 10;", "Remove the last digit: 128 / 10 is 12 in integer arithmetic."], ["return true;", "Every digit passed."], ["int left, right; cin >> left >> right;", "Read the inclusive range endpoints."], ["bool found = false;", "Track whether a qualifying number has been printed."], ["for (int x = left; x <= right; x++) {", "Visit each number, including both endpoints."], ["if (isSelfDividing(x)) {", "Print only numbers whose digits all pass."], ["if (found) cout << ' ';", "Add a space before each result except the first."], ["cout << x; found = true;", "Print the result and remember that at least one was found."], ["if (!found) cout << \"none\";", "Print none when there were no qualifying numbers."], ["cout << '\\n';", "Finish the output line."]], "time": "O(R × D), where R = right − left + 1 and D is the number of decimal digits in right.", "space": "O(1): results are printed directly, without storing a list.", "samples": [["1 22", "1 2 3 4 5 6 7 8 9 11 12 15 22"], ["47 85", "48 55 66 77"]], "note": "128 passes because it is divisible by 1, 2, and 8. 26 fails because 26 % 6 = 2. A range such as 10 10 prints none.", "sample_label": "Verified question samples"}, {"letter": "E", "name": "tribonacci", "goal": "Compute Tₙ, with T₀ = 0, T₁ = T₂ = 1, and each later value equal to the previous three added together. Input: 0 ≤ n ≤ 37.", "signature": "int tribonacci(int n)", "code": "#include <iostream>\nusing namespace std;\n\nint tribonacci(int n) {\n    if (n == 0) return 0;\n    if (n == 1 || n == 2) return 1;\n    int a = 0, b = 1, c = 1;\n    for (int i = 3; i <= n; i++) {\n        int next = a + b + c;\n        a = b;\n        b = c;\n        c = next;\n    }\n    return c;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    cout << tribonacci(n) << '\\n';\n    return 0;\n}", "steps": [["int tribonacci(int n) {", "Define the required function, which returns the nth Tribonacci number."], ["if (n == 0) return 0;", "Handle the given value T₀."], ["if (n == 1 || n == 2) return 1;", "Handle the other two starting values."], ["int a = 0, b = 1, c = 1;", "Store the oldest, middle, and newest of the last three values."], ["for (int i = 3; i <= n; i++) {", "Compute T₃ through Tₙ in order."], ["int next = a + b + c;", "Add the previous three values before changing them."], ["a = b;", "Move the middle value into the oldest slot."], ["b = c;", "Move the newest value into the middle slot."], ["c = next;", "Keep the newly calculated value in the newest slot."], ["return c;", "The newest value is now Tₙ."], ["int n; cin >> n;", "Create and read the requested index."], ["cout << tribonacci(n) << '\\n';", "Call the function and print the answer."]], "time": "O(n): compute each term once.", "space": "O(1): keep only the last three terms and the next value.", "samples": [["4", "4"], ["25", "1389537"]], "note": "For n = 4: (0, 1, 1) → (1, 1, 2) → (1, 2, 4). At the maximum input, T₃₇ = 2082876103, which fits a 32-bit signed int.", "sample_label": "Verified question samples"}];
+  var list = document.getElementById("list");
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy") ? resolve() : reject(); }
+      catch (e) { reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+
+  letters.forEach(function (L, index) {
+    var lesson = lessons[index];
+    var code = document.getElementById("code-" + L).textContent.replace(/^\n+|\s+$/g, "") + "\n";
+
+    var card = document.createElement("div");
+    card.className = "card";
+
+    var head = document.createElement("div");
+    head.className = "head";
+    var h2 = document.createElement("h2");
+    h2.textContent = L + ". W7_" + lesson.name;
+    var btn = document.createElement("button");
+    btn.textContent = "Copy";
+    btn.type = "button";
+    btn.setAttribute("aria-label", "Copy code for " + lesson.name);
+    btn.setAttribute("aria-live", "polite");
+
+    btn.addEventListener("click", function () {
+      copyText(code).then(function () {
+        btn.textContent = "Copied!";
+        btn.classList.add("done");
+        setTimeout(function () { btn.textContent = "Copy"; btn.classList.remove("done"); }, 1500);
+      }, function () {
+        btn.textContent = "Failed";
+        setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+      });
+    });
+
+    head.appendChild(h2);
+    head.appendChild(btn);
+
+    var pre = document.createElement("pre");
+    pre.textContent = code;
+
+    card.appendChild(head);
+    card.appendChild(pre);
+    var learn = document.createElement("div");
+    learn.className = "learn";
+    function add(tag, text, parent) {
+      var node = document.createElement(tag);
+      node.textContent = text;
+      (parent || learn).appendChild(node);
+      return node;
+    }
+    add("h3", "Task and function");
+    add("p", lesson.goal);
+    add("code", lesson.signature);
+    add("h3", "Line-by-line learning");
+    var steps = add("ol", "");
+    steps.className = "steps";
+    lesson.steps.forEach(function (step) {
+      var li = add("li", "", steps);
+      add("code", step[0], li);
+      add("span", step[1], li);
+    });
+    add("h3", "Walkthrough");
+    add("p", lesson.note);
+    add("h3", lesson.sample_label);
+    var tableWrap = add("div", "");
+    tableWrap.className = "table-wrap";
+    var table = add("table", "", tableWrap);
+    var thead = add("thead", "", table);
+    var header = add("tr", "", thead);
+    ["Input", "Output"].forEach(function (label) {
+      var th = add("th", label, header);
+      th.scope = "col";
+    });
+    var tbody = add("tbody", "", table);
+    lesson.samples.forEach(function (sample) {
+      var row = add("tr", "", tbody);
+      sample.forEach(function (value) { add("code", value, add("td", "", row)); });
+    });
+    add("h3", "Complexity");
+    add("p", "Time: " + lesson.time);
+    add("p", "Extra space: " + lesson.space);
+    card.appendChild(learn);
+    list.appendChild(card);
+  });
+})();
+</script>
+</body>
+</html>
